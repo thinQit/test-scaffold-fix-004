@@ -50,6 +50,30 @@ export function Page() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
-           
-... [truncated]
+            <Input
+              label="Title"
+              value={form.title}
+              onChange={handleChange('title')}
+              required
+            />
+            <Input
+              label="Description"
+              value={form.description}
+              onChange={handleChange('description')}
+            />
+            <Input
+              label="Due Date"
+              type="date"
+              value={form.dueDate}
+              onChange={handleChange('dueDate')}
+            />
+            {error && <p className="text-red-500">{error}</p>}
+            <Button type="submit" disabled={loading}>
+              {loading ? 'Creating...' : 'Create Todo'}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  );
 }
