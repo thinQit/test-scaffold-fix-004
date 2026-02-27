@@ -46,10 +46,12 @@ export function authenticateRequest(request: NextRequest): AuthTokenPayload | nu
   return verifyToken(token);
 }
 
-export default {
+const authModule = {
   hashPassword,
   verifyPassword,
   signToken,
   verifyToken,
   authenticateRequest
 };
+
+export default authModule;
